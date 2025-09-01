@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Circles</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="controls" id="controls">
+      <!-- just a heading for better visual effects  -->
+      <h1>Welcome to the making of your own screen saver</h1>
+
+      <h3>Choose the object of the screen saver you want</h3>
+      <!-- in order to label a dropdown menu -->
+      <label for="object">Object: </label>
+      <!-- for a dropdown menu  -->
+      <select id="object">
+        <option value="circle">Circle</option>
+        <option value="square">Square</option>
+      </select>
+      <h3>Choose the color of the object</h3>
+      <label for="color">Color: </label>
+      <input type="color" id="color" value="#ff0000" />
+
+      <button id="startBtn">Start Screensaver</button>
+      <button id="stopBtn">Stop</button>
+    </div>
+
+    <canvas id="myCanvas"></canvas>
+
+    <script>
+      const canvas = document.getElementById("myCanvas");
+      const ctx = canvas.getContext("2d");
+
+      // getting the numbers for the whole web page as screen saver occupies the whole web page
+      let WIDTH = window.innerWidth;
+      let HEIGHT = window.innerHeight;
+
+      // setting the canva size
+      canvas.width = WIDTH;
+      canvas.height = HEIGHT;
+
+      // initializing all the const with the help of id's
+      const controls = document.getElementById("controls");
+      const startBtn = document.getElementById("startBtn");
+      const stopBtn = document.getElementById("stopBtn");
+      const objectSelect = document.getElementById("object");
+      const colorPicker = document.getElementById("color");
+
+      // stores requestAnimationFrame ID
+      let animationId;
+      let shapes = [];
+
+      // random gives an decimal btw 0 and 1
+      function random(max) {
+        return Math.floor(Math.random() * max);
+      }
+
+      function randomRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function createShape(shapeType, color) {
+        return {
+          // we are giving it co ordinates for the starting position on the screen
+          x: random(WIDTH),
+          y: random(HEIGHT),
+
+          // now we need to specify the speed with which the object should move
+          dx: randomRange(-3, 3), // horizontally
+          dy: randomRange(-3, 3), // vertically
+          // negative = top/bottom
+          // positive = left/right
+
+          // the size of the objects are between 20px to 40px big
+          size: random(20) + 20,
+
+          // stores the input that we have selected from the drop-down menu
+          shapeType: shapeType,
+          color: color,
+        };
+      }
+
+      // all the properties form the above function is now sent to the below function through s parameter
+      function drawShape(s) {
+        ctx.fillStyle = s.color;
+
+        // if the option we choose is circle
+        if (s.shapeType === "circle") {
+          ctx.beginPath();
+          // ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); // drawing a circle using built-in circle function
+          ctx.fill(); // fills the cirlce with choosen color
+        } else if (s.shapeType === "square") {
+          // it fills and generates squares at the same time
+          // ctx.fillRect(x, y, width, height);
+          // In the final product we can see that the objects are bouncing from their centers
+          ctx.fillRect(s.x - s.size / 2, s.y - s.size / 2, s.size, s.size);
+          // why do we need centers --> its easy as we just need to change the formula for length from the center for diffrent shapes
+        }
+      }
+
+      // Updates the position/shape
+      function updateShape(s) {
+        s.x += s.dx;
+        s.y += s.dy;
+
+        // Bounce off edges
+        if (s.x < 0 || s.x > WIDTH) s.dx *= -1;
+        if (s.y < 0 || s.y > HEIGHT) s.dy *= -1;
+      }
+      // Main animation loop
+      function animate() {
+        ctx.clearRect(0, 0, WIDTH, HEIGHT);
+        shapes.forEach((s) => {
+          drawShape(s); // function calling
+          updateShape(s);
+        });
+        animationId = requestAnimationFrame(animate);
+      }
+
+      // Start
+      function startScreensaver() {
+        let type = objectSelect.value;
+        let color = colorPicker.value;
+
+        shapes = [];
+        for (let i = 0; i < 50; i++) {
+          shapes.push(createShape(type, color));
+        }
+
+        controls.classList.add("hidden");
+        setTimeout(() => {
+          controls.style.display = "none";
+          stopBtn.style.display = "inline-block";
+        }, 700);
+
+        animate();
+      }
+
+      // Stop
+      function stopScreensaver() {
+        cancelAnimationFrame(animationId);
+        ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+        stopBtn.style.display = "none";
+        controls.style.display = "block";
+        setTimeout(() => {
+          controls.classList.remove("hidden");
+        }, 50);
+      }
+
+      // Event listeners
+      startBtn.addEventListener("click", startScreensaver);
+      stopBtn.addEventListener("click", stopScreensaver);
+
+      // Resize
+      window.addEventListener("resize", () => {
+        WIDTH = window.innerWidth;
+        HEIGHT = window.innerHeight;
+        canvas.width = WIDTH;
+        canvas.height = HEIGHT;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+html{
+/* This applies to the whole file since its written in html tags */
+    background-color: rgb(182, 241, 241);
+
+    width: 100%; 
+    /* takes up all the 100% of the given window */
+    
+    height: inherit; 
+    /* it will take up the parent body's height */
+}
+body{
+    margin: 0; 
+    height: 100vh; /* 1vh = 1% of screen height */
+    display: flex;
+    justify-content: center;  /* makes the object come to the center horizontally*/
+    align-items: center; /* makes the object come to the center vertically*/ 
+    overflow: hidden;
+    /* the above code is written so that there will be no scroll bars in the web page. The screen saver which you are designing should not exceed the  */
+    /* web page limit and should bounce back  */
+}
+
+/* . (class selectors) */
+/* Apply these styles to any element that has the class controls. */
+/* The main use of class selectors is to restrict the changes made to specific elements instead of teh whole web page */
+.controls{
+    background: rgba(0,0,0,0.7);
+    padding: 20px 30px ;
+    border-radius: 12px;  /* This code make the control panel edges round  */
+    text-align: center;
+    max-width: 400px; 
+    /* the reason for this is to restrict the growth of the text when opened in a bigger screen it may look awkard. It can shrink its size if needed but should not exceed the max width given. Its one of the measure taken in order for the stability and the frontend looks of the web page */
+    opacity: 1; /* makes it completely visible*/
+    transition: opacity 0.7s ease;
+    /* lets it fade smoothly when we change opacity later. */
+}
+/* <canvas> is an HTML element used to draw graphics using JavaScript (like shapes, charts, games, animations). */
+
+/* we need some buttons and things to disappear once we click so we are using this class */
+/* we cannot delete it as we need it again so we are temporarily making it disappear */
+.hidden{
+    opacity: 0 ;
+     /* when the events are taking place you need it to disappear and there should be no moment of clicks or hovers above it so you are using this line  */
+    pointer-events: none;
+    /* using ( display: none ) makes the bar go away completely deleting it which is not our intention  */
+    /* moreover we have used fading in the above code so we can only FADE the opacity we cannot display it */
+}
+
+h1{
+    margin-bottom: 10px; 
+    color: #ffcc00; 
+}
+
+label{
+    margin-right: 10px;
+}
+
+body{
+    margin: 0;
+    /* There's always a little border left in all web page in order to avoid it we use this */
+}
+
+button{
+    /* we have created a button in html we are displaying it with proper spacings */ 
+
+    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px; 
+    padding: 12px 135px; 
+    font-size: 16px; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    /* Changes the shape of the cursor when it hovers above it  */
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    /* In the next part you will get to know to which color it changes to when we hover around it */
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#startBtn {
+    background-color: #28a745;
+    color: white;
+}
+
+#stopBtn {
+    background-color: #dc3545;
+    color: white;
+    display: none; /* hidden until needed */
+}
+
+canvas {
+    /* we need the canvas to spread across the web page so we are making it position absolute that is we are pinning it to the web page and it doesn't move other objects around so you can just put it anywhere */
+    position: absolute;
+    /* we are starting the canvas from (0,0) in the web page */
+    /* the starting co ordinates of the canvas */
+    top: 0;
+    left: 0;
+    display: block;
+    z-index: -1; /* keep it behind the controls (i dont know)*/
+}
+
+/* Inline elements (like <span>, <a>) sit inside a line of text. They don’t start on a new line.*/ 
+
+/* Block elements (like <div>, <p>, <h1>) take the full width and always start on a new line. */
+
+/* by default canva is an inline element but if you want to display it as block element you use the above line of code  */
+
+/* mainly used to avoid unwanted spaces and makes layout easier */
+
+
